@@ -1,0 +1,1039 @@
+
+/* ==========================================
+   1. FONTE E CONFIGURAÇÕES GERAIS
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #E3F6F5;
+    font-family: "Inter", sans-serif;
+}
+
+/* ==========================================
+   2. NAVBAR
+   ========================================== */
+
+header {
+    width: 100%;
+    height: 55px;
+    background-color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    box-shadow: 5px 4px 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+.logotipo {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.logotipo img {
+    width: 125px;
+    height: auto;
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li {
+    font-size: 12px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: #078C83;
+}
+
+/* ==========================================
+   3. PÁGINA DE CADASTRO
+   ========================================== */
+
+.cadastro-pagina {
+    width: 100%;
+    min-height: calc(100vh - 55px);
+
+    background-color: #E3F6F5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 24px;
+}
+
+/* ==========================================
+   4. CARD PRINCIPAL
+   ========================================== */
+
+.cadastro-card {
+    width: 900px;
+    max-width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: stretch;
+
+    margin: 0 auto;
+    padding: 0;
+
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.20);
+}
+
+/* ==========================================
+   5. IMAGEM ESQUERDA
+   SEM MARGENS E COM ZOOM LEVE
+   ========================================== */
+
+.cadastro-imagem {
+    width: 440px;
+    flex: 0 0 440px;
+
+    position: relative;
+    align-self: stretch;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.cadastro-imagem img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+
+    transform: scale(1.08);
+    transform-origin: center;
+}
+
+/* ==========================================
+   6. CONTEÚDO DIREITA
+   ========================================== */
+
+.cadastro-conteudo {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 24px 18px 28px;
+}
+
+/* ==========================================
+   7. LOGO DO CADASTRO
+   ========================================== */
+
+.cadastro-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cadastro-logo img {
+    width: 125px;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
+   8. TÍTULO E SUBTÍTULO
+   ========================================== */
+
+.cadastro-cabecalho {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.cadastro-cabecalho h1 {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    color: #0D5850;
+    text-align: center;
+}
+
+.cadastro-cabecalho p {
+    margin: 10px 0 0;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #000000;
+    text-align: center;
+}
+
+/* ==========================================
+   9. FORMULÁRIO
+   ========================================== */
+
+.cadastro-formulario {
+    width: 390px;
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+.cadastro-campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* ==========================================
+   10. LABELS
+   ========================================== */
+
+.cadastro-campo label {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #000000;
+}
+
+/* ==========================================
+   11. INPUTS E SELECT
+   ========================================== */
+
+.cadastro-campo input,
+.cadastro-campo select {
+    width: 100%;
+    height: 38px;
+    min-width: 0;
+
+    border: 1px solid #C8DEDD;
+    border-radius: 6px;
+
+    padding: 0 12px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+
+    color: #000000;
+    background-color: #FFFFFF;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cadastro-campo input::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+.cadastro-campo input:focus,
+.cadastro-campo select:focus {
+    border-color: #078C83;
+    box-shadow: 0 0 0 3px rgba(7, 140, 131, 0.12);
+}
+
+/* ==========================================
+   12. SELECT DE CARGO
+   ========================================== */
+
+.cadastro-campo select#cargo {
+    width: 100%;
+    height: 38px;
+
+    cursor: pointer;
+    color: #888888;
+
+    appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+
+    padding-right: 36px;
+}
+
+.cadastro-campo select#cargo:valid {
+    color: #000000;
+}
+
+.cadastro-campo select#cargo option {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+/* ==========================================
+   13. ESPAÇAMENTO ENTRE CAMPOS
+   ========================================== */
+
+.cadastro-formulario > .cadastro-campo,
+.cadastro-formulario > .cadastro-linha {
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   14. CAMPOS EM DUAS COLUNAS
+   ========================================== */
+
+.cadastro-linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+}
+
+.cadastro-linha .cadastro-campo {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================
+   15. BOTÃO CADASTRAR
+   ========================================== */
+
+.cadastro-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+.cadastro-botao {
+    width: 135px;
+    height: 38px;
+
+    background-color: #078C83;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.cadastro-botao:hover {
+    background-color: #056F69;
+}
+
+/* ==========================================
+   16. TEXTO DE LOGIN
+   ========================================== */
+
+.cadastro-login {
+    margin: 10px 0 0;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #000000;
+    text-align: center;
+}
+
+.cadastro-login a {
+    color: #0D5850;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cadastro-login a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   17. AJUSTES EXCLUSIVOS DO CLIENTE
+   ========================================== */
+
+/* BOTÃO MAIS ABAIXO NO CADASTRO CLIENTE */
+
+.cadastro-formulario:not(#form-funcionario):not(.login-formulario)
+.cadastro-acoes {
+    margin-top: 35px;
+}
+
+/* ==========================================
+   18. AJUSTES EXCLUSIVOS DO FUNCIONÁRIO
+   ========================================== */
+
+#form-funcionario {
+    margin-top: 20px;
+}
+
+#form-funcionario > .cadastro-campo,
+#form-funcionario > .cadastro-linha {
+    margin-bottom: 12px;
+}
+
+#form-funcionario .confirmacao-funcionario {
+    width: 100%;
+}
+
+#form-funcionario .confirmacao-funcionario input {
+    width: 100%;
+}
+
+#form-funcionario .cadastro-acoes {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   19. RESPONSIVIDADE - NOTEBOOK
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+    .cadastro-card {
+        width: 900px;
+        max-width: 100%;
+        min-height: 650px;
+    }
+
+    .cadastro-imagem {
+        width: 48%;
+        flex: 0 0 48%;
+    }
+
+    .cadastro-conteudo {
+        padding: 24px 18px 28px;
+    }
+
+    .cadastro-formulario {
+        width: 100%;
+        max-width: 390px;
+    }
+}
+
+/* ==========================================
+   20. RESPONSIVIDADE - TABLET
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .cadastro-pagina {
+        padding: 30px 20px;
+    }
+
+    .cadastro-card {
+        width: 100%;
+        max-width: 600px;
+        min-height: 0;
+        height: auto;
+
+        flex-direction: column;
+    }
+
+    .cadastro-imagem {
+        display: none;
+    }
+
+    .cadastro-conteudo {
+        width: 100%;
+        flex: none;
+
+        padding: 28px 24px;
+    }
+
+    .cadastro-formulario {
+        width: 100%;
+        max-width: 390px;
+    }
+
+    .cadastro-linha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   21. RESPONSIVIDADE - CELULAR
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .cadastro-pagina {
+        padding: 20px 12px;
+    }
+
+    .cadastro-card {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .cadastro-conteudo {
+        padding: 24px 18px;
+    }
+
+    .cadastro-logo img {
+        width: 115px;
+    }
+
+    .cadastro-cabecalho {
+        margin-top: 18px;
+    }
+
+    .cadastro-cabecalho h1 {
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .cadastro-cabecalho p {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .cadastro-formulario {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .cadastro-linha {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cadastro-campo label {
+        font-size: 11px;
+    }
+
+    .cadastro-campo input,
+    .cadastro-campo select,
+    .cadastro-campo select#cargo {
+        width: 100%;
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .cadastro-acoes {
+        margin-top: 25px;
+    }
+
+    .cadastro-botao {
+        width: 135px;
+        height: 40px;
+        font-size: 11px;
+    }
+
+    .cadastro-login {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   22. FOOTER
+   ========================================== */
+
+footer {
+    width: 100%;
+    min-height: 155px;
+
+    background-color: #AFE4E3;
+
+    padding: 28px 8% 25px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+/* ==========================================
+   23. LOGO DO FOOTER
+   ========================================== */
+
+.footer-logo {
+    width: 250px;
+    margin-left: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: auto;
+
+    margin-left: 16px;
+    margin-bottom: -10px;
+
+    display: block;
+}
+
+.footer-logo p {
+    width: 100%;
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    text-align: center;
+    color: #000000;
+}
+
+/* ==========================================
+   24. LINKS DO FOOTER
+   ========================================== */
+
+.footer-links {
+    width: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3 {
+    margin: 4px 0 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+.footer-links a {
+    margin: 0 0 4px;
+
+    font-size: 11px;
+    color: #000000;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #078C83;
+}
+
+/* ==========================================
+   25. CONTATO DO FOOTER
+   ========================================== */
+
+.footer-contato {
+    width: 190px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contato h3 {
+    margin: 4px 0 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+.footer-contato > span {
+    position: absolute;
+
+    top: 25px;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-contato > span img {
+    width: 45px;
+    height: 45px;
+
+    transform: translateY(3px);
+
+    display: block;
+    object-fit: contain;
+}
+
+.footer-contato p {
+    margin: 0 0 2px;
+
+    font-size: 11px;
+    line-height: 1.3;
+
+    color: #000000;
+}
+
+.footer-contato > span + p {
+    margin-left: 23px;
+}
+
+/* ==========================================
+   26. PRÊMIOS DO FOOTER
+   ========================================== */
+
+.premio {
+    width: 210px;
+
+    display: grid;
+
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 10px;
+    align-items: center;
+}
+
+.premio > span:first-child {
+    width: 60px;
+    height: 60px;
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(28px);
+    align-self: center;
+}
+
+.premio > span:first-child img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.premio > span:nth-child(2) {
+    width: 115px;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: flex-end;
+
+    transform: translateY(28px);
+}
+
+.premio > span:nth-child(2) img {
+    width: 115px;
+    height: auto;
+
+    margin-bottom: -7px;
+
+    display: block;
+    object-fit: contain;
+}
+
+.premio p {
+    margin: 3px 0 0;
+
+    grid-column: 2;
+    grid-row: 2;
+
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+
+    color: #002B66;
+
+    transform: translateY(28px);
+}
+
+/* ==========================================
+   27. FOOTER - NOTEBOOK
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    footer {
+        padding: 28px 5% 25px;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        width: 220px;
+    }
+
+    .footer-logo p {
+        width: 210px;
+    }
+
+    .footer-contato {
+        width: 175px;
+    }
+
+    .premio {
+        width: 190px;
+    }
+
+    .premio > span:first-child {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:nth-child(2),
+    .premio > span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+/* ==========================================
+   28. FOOTER - TABLET
+   ========================================== */
+
+@media (max-width: 800px) {
+
+    footer {
+        min-height: auto;
+
+        padding: 35px 40px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo {
+        margin-left: 0;
+    }
+
+    .footer-logo p {
+        width: 230px;
+    }
+
+    .premio {
+        justify-self: start;
+    }
+}
+
+/* ==========================================
+   29. FOOTER - CELULAR
+   ========================================== */
+
+@media (max-width: 520px) {
+
+    header {
+        padding: 0 12px;
+    }
+
+    .logotipo img {
+        width: 95px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li {
+        font-size: 10px;
+    }
+
+    footer {
+        padding: 35px 25px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .footer-links {
+        margin-top: 5px;
+    }
+
+    .footer-contato {
+        min-height: 75px;
+    }
+
+    .premio {
+        width: 210px;
+    }
+}
+.mensagem-erro {
+    color: #b42318;
+    background-color: #fef3f2;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.mensagem-sucesso {
+    color: #067647;
+    background-color: #ecfdf3;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+/* CAMPO DE SENHA COM BOTÃO PARA MOSTRAR OU OCULTAR */
+.campo-senha {
+    position: relative;
+    width: 100%;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding-right: 42px;
+}
+
+/* ÍCONE DA SENHA OCULTA: CINZA E COM RISCO */
+.mostrar-senha {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: #808080;
+
+    cursor: pointer;
+}
+
+/* ÍCONE DA SENHA VISÍVEL: VERDE E SEM RISCO */
+.mostrar-senha[aria-pressed="true"] {
+    color: #078C83;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+.mostrar-senha:hover {
+    color: #056d66;
+}
+
+/* DESTAQUE AO NAVEGAR PELO TECLADO */
+.mostrar-senha:focus-visible {
+    outline: 2px solid #078C83;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.mostrar-senha svg {
+    width: 16px;
+    height: 16px;
+}
+.mensagem-sucesso {
+    background-color: #E3F6F5;
+    color: #078C83;
+    border: 1px solid #83DCD7;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.mensagem-sucesso,
+.mensagem-erro {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.mensagem-sucesso {
+    background-color: #E3F6F5;
+    color: #078C83;
+    border: 1px solid #83DCD7;
+}
+
+.mensagem-erro {
+    background-color: #FFF0EF;
+    color: #B42318;
+    border: 1px solid #F3B8B4;
+}

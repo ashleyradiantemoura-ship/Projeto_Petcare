@@ -1,0 +1,278 @@
+/* ==========================================================
+   PETCARE | CENTRAL DE NOTIFICACOES — VISUAL PREMIUM
+   Substitui somente o CSS antigo do dropdown.
+   Compatível com notificacoes_navbar.js existente.
+   ========================================================== */
+
+.notificacoes-ancora {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.notificacoes-ancora > .botao-notificacao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .22s ease, filter .22s ease;
+}
+.notificacoes-ancora > .botao-notificacao:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.notificacoes-ancora > .botao-notificacao:active { transform: scale(.94); }
+.notificacoes-ancora > .botao-notificacao:focus-visible {
+  outline: 3px solid rgba(18, 167, 151, .35);
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+
+.notificacoes-dropdown {
+  --petcare-teal: #098e83;
+  --petcare-dark: #164c49;
+  --petcare-muted: #718782;
+  position: absolute;
+  top: calc(100% + 18px);
+  right: -22px;
+  width: 390px;
+  max-width: calc(100vw - 28px);
+  max-height: min(570px, 82vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 99999;
+  box-sizing: border-box;
+  color: #253b39;
+  background: #fff;
+  border: 1px solid rgba(9, 142, 131, .14);
+  border-radius: 20px;
+  box-shadow: 0 22px 65px rgba(13, 65, 62, .17), 0 5px 18px rgba(13, 65, 62, .07);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  animation: petcareDropdownEntrada .23s cubic-bezier(.2,.8,.2,1) both;
+}
+.notificacoes-dropdown[hidden] { display: none !important; }
+.notificacoes-dropdown *, .notificacoes-dropdown *::before, .notificacoes-dropdown *::after { box-sizing: border-box; }
+
+/* Cabeçalho sofisticado, nas cores originais do PetCare */
+.notificacoes-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  min-height: 77px;
+  padding: 20px 22px;
+  background: linear-gradient(115deg, #f0fbf9 0%, #ffffff 72%);
+  border-bottom: 1px solid #e5f0ee;
+}
+.notificacoes-topo strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  line-height: 1.3;
+  color: var(--petcare-dark);
+}
+.notificacoes-topo strong::before {
+  content: '\f0f3';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #dff5f0;
+  color: var(--petcare-teal);
+  font-size: 14px;
+}
+.notificacoes-contagem {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #cdece5;
+  border-radius: 999px;
+  color: #08796f;
+  background: #e9f9f5;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Lista dos três avisos */
+.notificacoes-lista {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c5dfd9 transparent;
+}
+.notificacoes-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 0;
+  padding: 19px 21px;
+  border-bottom: 1px solid #eef3f1;
+  background: #fff;
+  transition: background-color .2s ease;
+}
+.notificacoes-item:last-child { border-bottom: none; }
+.notificacoes-item:hover { background: #f7fcfa; }
+.notificacoes-item.nao-lido {
+  background: linear-gradient(90deg, #effaf7 0%, #fff 95%);
+}
+.notificacoes-item.nao-lido::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #16a898;
+}
+.notificacoes-item.nao-lido:hover { background: #eaf8f4; }
+.notificacoes-icone {
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: #e6f6f2;
+  color: #0c9285;
+  box-shadow: inset 0 0 0 1px rgba(9, 142, 131, .07);
+  font-size: 16px;
+}
+.notificacoes-item:has(.fa-triangle-exclamation) .notificacoes-icone {
+  background: #fff0ed;
+  color: #d75b47;
+}
+.notificacoes-item:has(.fa-circle-exclamation) .notificacoes-icone {
+  background: #fff5e6;
+  color: #d18b24;
+}
+.notificacoes-info { flex: 1 1 auto; min-width: 0; }
+.notificacoes-info strong {
+  display: block;
+  margin: 0 0 5px;
+  color: #1b4742;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.notificacoes-info p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 10px;
+  color: #536964;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.notificacoes-info small {
+  display: block;
+  color: #81938e;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.notificacoes-nao-lido {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #10a694;
+  box-shadow: 0 0 0 4px rgba(16, 166, 148, .10);
+}
+
+/* Estado vazio e carregamento */
+.notificacoes-vazio {
+  margin: 0;
+  padding: 40px 24px;
+  color: #7a908b;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* Rodapé destacado com link para a Central de Avisos */
+.notificacoes-ver-todos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  min-height: 60px;
+  padding: 17px 20px;
+  border-top: 1px solid #e7f0ed;
+  background: #fff;
+  color: #078b7e;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease;
+}
+.notificacoes-ver-todos::after {
+  content: '\f061';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 11px;
+  transition: transform .2s ease;
+}
+.notificacoes-ver-todos:hover {
+  background: #effaf7;
+  color: #056c63;
+  text-decoration: none;
+}
+.notificacoes-ver-todos:hover::after { transform: translateX(4px); }
+.notificacoes-ver-todos:focus-visible { outline: 3px solid #8dd9cd; outline-offset: -4px; }
+
+@keyframes petcareDropdownEntrada {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .notificacoes-dropdown {
+    width: min(370px, calc(100vw - 24px));
+    right: -74px;
+    top: calc(100% + 13px);
+    border-radius: 17px;
+    max-height: min(510px, 75vh);
+  }
+  .notificacoes-topo { padding: 17px; min-height: 68px; }
+  .notificacoes-item { padding: 16px; gap: 11px; }
+  .notificacoes-icone { width: 39px; height: 39px; flex-basis: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notificacoes-dropdown { animation: none; }
+  .notificacoes-ancora > .botao-notificacao,
+  .notificacoes-ver-todos,
+  .notificacoes-item { transition: none; }
+}
+
+/* PetCare: manter os ícones e indicadores no verde original */
+.notificacoes-dropdown .notificacoes-icone,
+.notificacoes-dropdown .notificacoes-icone i {
+  color: #098e83 !important;
+}
+.notificacoes-dropdown .notificacoes-icone {
+  background: #e3f6f5 !important;
+  border-color: #ccebe7 !important;
+}
+.notificacoes-dropdown .notificacoes-nao-lido {
+  background: #098e83 !important;
+}

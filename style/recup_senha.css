@@ -1,0 +1,708 @@
+/* =========================================================
+   FONTE E CONFIGURAÇÕES GERAIS
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", sans-serif;
+    background-color: #E3F6F5;
+    color: #000000;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+header {
+    width: 100%;
+    height: 55px;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    background-color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+
+.logotipo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logotipo img {
+    display: block;
+    width: 125px;
+    height: auto;
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul li {
+    font-size: 12px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: #078C83;
+}
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+========================================================= */
+.main-container {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 24px;
+    background-color: #E3F6F5;
+}
+
+/* =========================================================
+   CARD PRINCIPAL
+========================================================= */
+.card {
+    width: 900px;
+    max-width: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: stretch;
+    margin: 0 auto;
+    padding: 0;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   IMAGEM LATERAL
+========================================================= */
+.card-image-section {
+    position: relative;
+    width: 48%;
+    flex: 0 0 48%;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #D1EEE8;
+}
+
+.pets-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: none;
+    border-radius: 0;
+}
+
+/* =========================================================
+   ÁREA DO FORMULÁRIO
+========================================================= */
+.card-form-section {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 35px;
+    background-color: #FFFFFF;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* =========================================================
+   LOGO DO CARD
+========================================================= */
+.card-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.logo-card-img {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================================================
+   TÍTULO E SUBTÍTULO
+========================================================= */
+.form-wrapper h2 {
+    margin: 0 0 10px;
+    color: #0D5850;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.subtitle {
+    margin: 0 0 25px;
+    color: #555555;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =========================================================
+   FORMULÁRIOS (RECUPERAÇÃO E REDEFINIÇÃO)
+========================================================= */
+#formRecuperar,
+#formRedefinir {
+    width: 100%;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+#formRedefinir .form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #000000;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    height: 40px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 1px solid #C8DEDD;
+    border-radius: 6px;
+    outline: none;
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+.form-group input:focus {
+    border-color: #078C83;
+    box-shadow: 0 0 0 3px rgba(7, 140, 131, 0.12);
+}
+
+/* =========================================================
+   MENSAGEM DE FEEDBACK
+========================================================= */
+.feedback-msg {
+    display: none;
+    width: 100%;
+    margin: 0 0 15px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.feedback-msg.error,
+.feedback-msg.feedback-erro {
+    display: block;
+    color: #A12626;
+    background-color: #FDECEC;
+    border: 1px solid #F3C2C2;
+}
+
+.feedback-msg.success,
+.feedback-msg.feedback-sucesso {
+    display: block;
+    color: #056F45;
+    background-color: #E8F7EF;
+    border: 1px solid #B8E5CB;
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+.btn-submit {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    min-height: 40px;
+    margin: 20px auto 0;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 7px;
+    background-color: #078C83;
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#formRedefinir .btn-submit {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.btn-submit:hover {
+    background-color: #056F69;
+}
+
+.btn-submit:focus-visible {
+    outline: 2px solid #078C83;
+    outline-offset: 3px;
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* =========================================================
+   LINK PARA VOLTAR AO LOGIN
+========================================================= */
+.login-redirect {
+    margin: 25px 0 0;
+    color: #444444;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.login-redirect a {
+    color: #0D5850;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-redirect a:hover {
+    color: #078C83;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVIDADE DO CARD E NAVBAR
+========================================================= */
+@media (max-width: 1200px) {
+    .card {
+        width: 900px;
+        max-width: 100%;
+        min-height: 650px;
+    }
+
+    .card-image-section {
+        width: 48%;
+        flex: 0 0 48%;
+    }
+
+    .card-form-section {
+        padding: 24px 18px 28px;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-container {
+        padding: 30px 20px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 600px;
+        min-height: 0;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .card-image-section {
+        display: none;
+    }
+
+    .card-form-section {
+        width: 100%;
+        flex: none;
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 0 12px;
+    }
+
+    .logotipo img {
+        width: 95px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li,
+    nav ul li a {
+        font-size: 10px;
+    }
+
+    .main-container {
+        padding: 20px 12px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .card-form-section {
+        padding: 24px 18px;
+    }
+
+    #formRedefinir .form-group input {
+        height: 42px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   FOOTER — PADRÃO IDÊNTICO AO home.css
+========================================================= */
+footer {
+    width: 100%;
+    min-height: 155px;
+    margin-top: auto;
+    box-sizing: border-box;
+    background: #afe4e3;
+    padding: 28px 8% 25px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* LOGO */
+.footer-logo {
+    width: 250px;
+    margin-left: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: auto;
+    margin-left: 16px;
+    display: block;
+    margin-bottom: -10px;
+    text-align: center;
+    transform: none;
+}
+
+.footer-logo p {
+    width: 100%;
+    margin: 0;
+    transform: none;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    color: #000000;
+}
+
+/* LINKS */
+.footer-links {
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3 {
+    margin: 4px 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+.footer-links a {
+    margin: 0 0 4px;
+    font-size: 11px;
+    color: #000000;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #078c83;
+}
+
+/* CONTATO */
+.footer-contato {
+    width: 190px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contato h3 {
+    margin: 4px 0 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+/* ÍCONE DO WHATSAPP */
+.footer-contato > span {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-contato > span img {
+    width: 45px;
+    height: 45px;
+    transform: translateY(3px);
+    display: block;
+    object-fit: contain;
+}
+
+/* INFORMAÇÕES DO CONTATO */
+.footer-contato p {
+    margin: 0 0 2px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.footer-contato > span + p {
+    margin-left: 23px;
+}
+
+/* PRÊMIO */
+.premio {
+    width: 210px;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    align-items: center;
+}
+
+/* SELO */
+.premio > span:first-child {
+    width: 60px;
+    height: 60px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(28px);
+    align-self: center;
+}
+
+.premio > span:first-child img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+/* ÁREA DOS TEXTOS DO PRÊMIO */
+.premio > span:nth-child(2) {
+    width: 115px;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: flex-end;
+    transform: translateY(28px);
+}
+
+.premio > span:nth-child(2) img {
+    width: 115px;
+    height: auto;
+    margin-bottom: -7px;
+    display: block;
+    object-fit: contain;
+}
+
+/* TEXTO DOS ANOS */
+.premio p {
+    margin: 3px 0 0;
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #002B66;
+    transform: translateY(28px);
+}
+
+/* RESPONSIVIDADE FOOTER - NOTEBOOK */
+@media (max-width: 1000px) {
+    footer {
+        padding: 28px 5% 25px;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        width: 220px;
+    }
+
+    .footer-logo p {
+        width: 210px;
+    }
+
+    .footer-contato {
+        width: 175px;
+    }
+
+    .premio {
+        width: 190px;
+    }
+
+    .premio > span:first-child {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:nth-child(2) {
+        width: 105px;
+    }
+
+    .premio > span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+/* RESPONSIVIDADE FOOTER - TABLET */
+@media (max-width: 800px) {
+    footer {
+        min-height: auto;
+        padding: 35px 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 230px;
+    }
+
+    .premio {
+        justify-self: start;
+    }
+}
+
+/* RESPONSIVIDADE FOOTER - CELULAR */
+@media (max-width: 520px) {
+    footer {
+        padding: 35px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .footer-links {
+        margin-top: 5px;
+    }
+
+    .footer-contato {
+        min-height: 75px;
+    }
+
+    .premio {
+        width: 210px;
+    }
+}

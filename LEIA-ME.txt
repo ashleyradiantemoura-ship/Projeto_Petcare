@@ -1,0 +1,100 @@
+================================================================================
+INSTRUÇÕES DE EXECUÇÃO, ACESSO E EQUIPE - PROJETO PETCARE
+================================================================================
+
+
+1. PRÉ-REQUISITOS DO AMBIENTE
+--------------------------------------------------------------------------------
+Para executar o sistema PetCare localmente, é necessário ter instalado um 
+ambiente de servidor local com suporte a PHP 8+, Apache, MySQL e phpMyAdmin 
+(como XAMPP, WAMP ou Laragon).
+
+
+2. CONFIGURAÇÃO DO BANCO DE DADOS (phpMyAdmin)
+--------------------------------------------------------------------------------
+Antes de acessar a aplicação, importe a estrutura e os dados iniciais do banco:
+
+1. Abra o painel de controle do seu servidor local (ex: XAMPP) e inicie os 
+   módulos "Apache" e "MySQL".
+2. Acesse o phpMyAdmin pelo navegador:
+   http://localhost/phpmyadmin
+3. Crie um novo banco de dados chamado "petcare" (caso o script .sql não crie 
+   automaticamente) com codificação "utf8mb4_general_ci".
+4. Com o banco selecionado, clique na aba "Importar" no menu superior (ou na 
+   aba "SQL" para colar o conteúdo do arquivo).
+5. Selecione o arquivo ".sql" localizado na pasta do projeto ("Projeto_Petcare") 
+   e clique em "Importar" / "Executar" no canto inferior da tela.
+
+
+3. COMO ACESSAR O SISTEMA
+--------------------------------------------------------------------------------
+Com o banco de dados configurado, siga os passos abaixo:
+
+1. Mova a pasta completa do projeto ("Projeto_Petcare") para o diretório 
+   público do seu servidor local:
+   - XAMPP: C:\xampp\htdocs\Projeto_Petcare
+   - WAMP:  C:\wamp64\www\Projeto_Petcare
+2. Abra o navegador de internet e acesse a página inicial:
+   http://localhost/Projeto_Petcare/html/home.html
+
+
+4. CREDENCIAIS DE ACESSO (PARA AVALIAÇÃO)
+--------------------------------------------------------------------------------
+Por medida de segurança, o cadastro público de funcionários permite apenas 
+perfis operacionais (Recepcionista, Veterinário e Auxiliar) e a edição de 
+perfil bloqueia a auto-promoção para Administrador.
+
+Para testar as funcionalidades administrativas e o controle de cargos, utilize 
+a conta de Administrador pré-cadastrada no banco de dados:
+
+- Perfil: Administrador (Acesso Total)
+- Nome:   Ana Júlia Alves
+- E-mail: anaj@gmail.com
+- Senha:  Admin@123
+
+Nota: Para testar o portal do cliente ou de outros funcionários, é possível 
+realizar um novo cadastro diretamente pelas telas de registro do sistema.
+
+
+5. MELHORIAS IMPLEMENTADAS (REVISÃO FINAL)
+--------------------------------------------------------------------------------
+- Segurança na Gestão de Privilégios: Bloqueio de cadastro e atribuição do 
+  cargo Administrador por usuários não autorizados, confirmação visual antes 
+  da troca de cargos e proteção contra remoção/rebaixamento do último 
+  administrador ativo no banco de dados.
+- Tutor Secundário: Suporte ao vínculo opcional de um segundo responsável por 
+  pet, permitindo acesso compartilhado ao histórico e agendamentos sem 
+  duplicidade de registros.
+
+
+6. INTEGRANTES E DIVISÃO DE TAREFAS
+--------------------------------------------------------------------------------
+Veja abaixo as responsabilidades de cada integrante no desenvolvimento do 
+projeto:
+
+- Ana Júlia
+  * Programação;
+  * Design e protótipo no Figma;
+  * Documentação;
+  * Apresentação do website.
+
+- Gabriella Yanes
+  * Design e protótipo no Figma;
+  * Artes e identidade visual no Canva;
+  * Documentação;
+  * Preparação do Pitch;
+  * Apresentação do Canva.
+
+- Ashley
+  * Criação do banco de dados;
+  * Programação;
+  * União e integração de todas as páginas do site;
+  * Design e protótipo no Figma;
+  * Artes no Canva;
+  * Documentação;
+  * Apresentação do website.
+
+- Bruno
+  * Não colaborou efetivamente com nenhuma tarefa.
+
+================================================================================

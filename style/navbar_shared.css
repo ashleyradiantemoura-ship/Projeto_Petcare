@@ -1,0 +1,8 @@
+/* Foto de perfil compartilhada entre as telas autenticadas. */
+img.icone-perfil {
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}

@@ -1,0 +1,1201 @@
+/* FONTE INTER */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #E3F6F5;
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*NAVBAR */
+header {
+    width: 100%;
+    height: 55px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 5px 4px 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* LOGO */
+.logotipo {
+    display: flex;
+    justify-content: left;
+}
+
+.logotipo img {
+    width: 125px;
+    height: auto;
+}
+
+/* LISTA */
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li {
+    font-size: 12px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+nav ul li a:hover {
+    color: #078C83;
+}
+
+/* BANNER */
+.banner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.banner_completo {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.banner_completo>img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: -40px;
+}
+
+/* Botão sobre o banner */
+.acesso {
+    position: absolute;
+    left: 20%;
+    bottom: 15%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #078C83;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: clamp(8px, 1vw, 12px) clamp(12px, 2vw, 24px);
+    font-size: clamp(11px, 1vw, 14px);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Seta no mesmo tamanho do texto */
+.acesso .seta_icon {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    transform: none;
+}
+
+/*   NOSSOS SERVIÇOS */
+.servicos {
+    width: 100%;
+    padding: 55px 0 70px;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #0D5850;
+    margin-bottom: 8px;
+}
+
+.titulo-secao p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Grid dos cards */
+.servicos-grid {
+    width: calc(100% - 32px);
+    max-width: 885px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Card */
+.servico-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 260px;
+    height: auto;
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.servico-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+    .servicos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular */
+@media (max-width: 520px) {
+    .servicos-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+    }
+}
+
+/* Ícone */
+.servico-imagem {
+    margin-bottom: 18px;
+}
+
+.servico-imagem img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+
+/* Título */
+.servico-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #14857F;
+    margin-bottom: 12px;
+}
+
+/* Texto */
+.servico-card p {
+    font-size: 14px;
+    color: #000000;
+    line-height: 22px;
+}
+
+/* ÁREA CLIENTE E FUNCIONÁRIO */
+.areas {
+    width: 100%;
+    min-height: 505px;
+    margin: 0;
+    padding: 50px 60px;
+    box-sizing: border-box;
+    background: #d9f3f2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 40px;
+}
+
+/*  ÁREA INDIVIDUAL */
+.area {
+    width: 100%;
+    max-width: 572px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: transparent;
+}
+
+/*  CLIENTE */
+.cliente {
+    justify-self: end;
+    justify-content: flex-end;
+}
+
+/*  FUNCIONÁRIO */
+.funcionario {
+    justify-self: start;
+    justify-content: flex-start;
+}
+
+/*  IMAGENS */
+.area .area-imagem {
+    width: 280px;
+    height: 283px;
+    flex: 0 0 280px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.area-imagem img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.area .area-texto {
+    width: 267px;
+    height: 283px;
+    flex: 0 0 267px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows:
+        38px 68px 95px 44px;
+    align-content: center;
+    text-align: left;
+}
+
+/* SUBTÍTULO */
+.area-texto>span {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #0D5850;
+}
+
+/*  TÍTULO PRINCIPAL */
+.area-texto h2 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+}
+
+/*DESCRIÇÃO */
+.area-texto p {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000000;
+}
+
+/*  BOTÃO */
+.area .btn-area {
+    width: 180px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #078c83;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.area .btn-area:hover {
+    background: #056f69;
+}
+
+/*  SETA DO BOTÃO */
+.area .btn-area span {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.area .btn-area span img {
+    width: 15px;
+    height: 15px;
+    display: block;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+}
+
+/* DIVISÓRIA CENTRAL */
+.divisoria {
+    width: 2px;
+    height: 350px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    justify-self: center;
+    align-self: center;
+    background: #83dcd7;
+}
+
+/*  RESPONSIVO — 900PX OU MENOS */
+@media (max-width: 900px) {
+
+    /* CONTAINER PRINCIPAL */
+    .areas {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 40px 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        background: #d9f3f2;
+    }
+
+    /*  CADA ÁREA OCUPA TODA A LARGURA */
+    .areas .area {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 45px 30px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+    }
+
+    /*   CLIENTE */
+    .areas .cliente {
+        flex-direction: row;
+    }
+
+    /* FUNCIONÁRIO */
+    .areas .funcionario {
+        flex-direction: row;
+    }
+
+    /* IMAGENS */
+    .areas .area .area-imagem {
+        width: 250px;
+        height: auto;
+        max-width: 40%;
+        aspect-ratio: 280 / 283;
+        flex: 0 1 250px;
+        margin: 0;
+    }
+
+    .areas .area-imagem img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    /*  TEXTOS */
+    .areas .area .area-texto {
+        width: 267px;
+        max-width: 50%;
+        height: auto;
+        flex: 0 1 267px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    /* SUBTÍTULO */
+    .areas .area-texto>span {
+        width: 100%;
+        margin: 0 0 14px;
+        text-align: left;
+    }
+
+    /* TÍTULO */
+    .areas .area-texto h2 {
+        width: 100%;
+        margin: 0 0 14px;
+        text-align: left;
+    }
+
+    /* DESCRIÇÃO */
+    .areas .area-texto p {
+        width: 100%;
+        margin: 0 0 20px;
+        text-align: left;
+    }
+
+    /* BOTÃO */
+    .areas .area .btn-area {
+        width: 180px;
+        height: 44px;
+        margin: 0 auto;
+        flex: none;
+        align-self: center;
+    }
+
+    /*DIVISÓRIA HORIZONTAL */
+    .areas .divisoria {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: 2px;
+        margin: 0;
+        padding: 0;
+        flex: 0 0 2px;
+        background: #83dcd7;
+    }
+}
+
+/*  CELULAR — 600PX OU MENOS */
+@media (max-width: 600px) {
+    .areas {
+        padding: 20px 0;
+    }
+
+    /*  ÁREAS */
+    .areas .area {
+        padding: 35px 20px;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* CLIENte */
+    .areas .cliente {
+        flex-direction: column;
+    }
+
+    /* FUNCIONÁRIO */
+    .areas .funcionario {
+        flex-direction: column-reverse;
+    }
+
+    /* IMAGENS */
+    .areas .area .area-imagem {
+        width: 260px;
+        max-width: 100%;
+        height: auto;
+        flex: none;
+        margin: 0 auto;
+    }
+
+    /*  TEXTOS */
+    .areas .area .area-texto {
+        width: 280px;
+        max-width: 100%;
+        flex: none;
+        align-items: center;
+        text-align: center;
+    }
+
+    .areas .area-texto>span {
+        margin-bottom: 12px;
+        text-align: center;
+    }
+
+    .areas .area-texto h2 {
+        margin-bottom: 14px;
+        text-align: center;
+    }
+
+    .areas .area-texto p {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /*  BOTÃO */
+    .areas .area .btn-area {
+        margin: 0 auto;
+    }
+
+    /*  DIVISÓRIA */
+    .areas .divisoria {
+        width: 100%;
+        height: 2px;
+        margin: 0;
+    }
+}
+
+/* VALOREs */
+.valores {
+    width: 100%;
+    min-height: 390px;
+    margin: 0;
+    padding: 48px 0 55px;
+    box-sizing: border-box;
+    background: #83cbc8;
+}
+
+/* TÍTULO DOS VALORES */
+.titulo-secao {
+    width: 100%;
+    margin: 0 0 32px;
+    text-align: center;
+}
+
+.titulo-secao h2 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+/*   GRID DOS VALORES */
+.valores-grid {
+    width: 913px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 279px);
+    column-gap: 38px;
+    row-gap: 38px;
+    justify-content: center;
+}
+
+/* CARDS DOS VALORES */
+.valor-card {
+    width: 279px;
+    height: 133px;
+    padding: 18px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.13);
+    transition: 0.2s ease;
+}
+
+.valor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ÍCONES DOS VALORES */
+.valor-card .icone {
+    width: 86px;
+    height: 81px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.valor-card .icone img {
+    width: 86px;
+    height: 81px;
+    margin: 0;
+    padding: 0;
+    display: block;
+    object-fit: contain;
+}
+
+/* TEXTO DOS VALORES */
+.valor-card>div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.valor-card h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+.valor-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #000000;
+}
+
+/*  RESPONSIVIDADE */
+@media (max-width: 1200px) {
+    .areas {
+        padding: 0 35px;
+        gap: 20px;
+    }
+
+    .cliente,
+    .funcionario {
+        gap: 20px;
+    }
+
+    .cliente .area-imagem,
+    .funcionario .area-imagem {
+        width: 240px;
+        height: 260px;
+    }
+
+    .area-texto {
+        width: 230px;
+    }
+
+    .area-texto p {
+        width: 220px;
+    }
+
+    .btn-area {
+        width: 180px;
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .areas {
+        height: auto;
+        flex-direction: column;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .area {
+        width: 100%;
+        height: 300px;
+        justify-content: center;
+    }
+
+    .cliente,
+    .funcionario {
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .divisoria {
+        width: 70%;
+        height: 2px;
+    }
+
+    .valores-grid {
+        width: 100%;
+        grid-template-columns: repeat(2, 279px);
+    }
+}
+
+/* CELULAR */
+@media (max-width: 620px) {
+    .area {
+        height: auto;
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    .cliente,
+    .funcionario {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .area-imagem {
+        width: 280px !important;
+        height: 220px !important;
+    }
+
+    .area-texto {
+        width: 100%;
+    }
+
+    .area-texto p {
+        width: 90%;
+    }
+
+    .cliente .area-texto,
+    .funcionario .area-texto {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .valores-grid {
+        grid-template-columns: 279px;
+    }
+}
+
+/* FOOTER */
+footer {
+    width: 100%;
+    min-height: 155px;
+    margin-top: auto;
+    box-sizing: border-box;
+    background: #afe4e3;
+    padding: 28px 8% 25px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* LOGO */
+.footer-logo {
+    width: 250px;
+    margin-left: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: auto;
+    margin-left: 16px;
+    display: block;
+    margin-bottom: -10px;
+    text-align: center;
+    transform: none;
+}
+
+.footer-logo p {
+    width: 100%;
+    margin: 0;
+    transform: none;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: center;
+    color: #000000;
+}
+
+/* LINKS */
+.footer-links {
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3 {
+    margin: 4px 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+.footer-links a {
+    margin: 0 0 4px;
+    font-size: 11px;
+    color: #000000;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #078c83;
+}
+
+/* CONTATO */
+.footer-contato {
+    width: 190px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contato h3 {
+    margin: 4px 0 9px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+/*  ÍCONE DO WHATSAPP */
+.footer-contato>span {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-contato>span img {
+    width: 45px;
+    height: 45px;
+    transform: translateY(3px);
+    display: block;
+    object-fit: contain;
+}
+
+/* INFORMAÇÕES DO CONTATO */
+.footer-contato p {
+    margin: 0 0 2px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.footer-contato>span+p {
+    margin-left: 23px;
+}
+
+/*  PRÊMIO */
+.premio {
+    width: 210px;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    align-items: center;
+}
+
+/* SELO */
+.premio>span:first-child {
+    width: 60px;
+    height: 60px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(28px);
+    align-self: center;
+}
+
+.premio>span:first-child img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+/* ÁREA DOS TEXTOS DO PRÊMIO */
+.premio>span:nth-child(2) {
+    width: 115px;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: flex-end;
+    transform: translateY(28px);
+}
+
+.premio>span:nth-child(2) img {
+    width: 115px;
+    height: auto;
+    margin-bottom: -7px;
+    display: block;
+    object-fit: contain;
+}
+
+/*  TEXTO DOS ANOS */
+.premio p {
+    margin: 3px 0 0;
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #002B66;
+    transform: translateY(28px);
+}
+
+/* RESPONSIVIDADE */
+/* Notebook */
+@media (max-width: 1000px) {
+    footer {
+        padding: 28px 5% 25px;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        width: 220px;
+    }
+
+    .footer-logo p {
+        width: 210px;
+    }
+
+    .footer-contato {
+        width: 175px;
+    }
+
+    .premio {
+        width: 190px;
+    }
+
+    .premio>span:first-child {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio>span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio>span:nth-child(2) {
+        width: 105px;
+    }
+
+    .premio>span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+/*  TABLET */
+@media (max-width: 800px) {
+    footer {
+        min-height: auto;
+        padding: 35px 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 230px;
+    }
+
+    .premio {
+        justify-self: start;
+    }
+}
+
+/*  CELULAR */
+@media (max-width: 520px) {
+    footer {
+        padding: 35px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .footer-links {
+        margin-top: 5px;
+    }
+
+    .footer-contato {
+        min-height: 75px;
+    }
+
+    .premio {
+        width: 210px;
+    }
+}
+
+
+/* ===== BOTOES DE ACESSO PADRONIZADOS ===== */
+.banner_completo .acesso,
+.areas .area .btn-area {
+    width: 260px;
+    max-width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    column-gap: 8px;
+    align-items: center;
+    justify-items: center;
+    background: #078c83;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(7, 140, 131, .18);
+    transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.banner_completo .acesso .texto-botao,
+.areas .area .btn-area .texto-botao {
+    grid-column: 2;
+    width: 100%;
+    text-align: center;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.banner_completo .acesso .icone-seta,
+.areas .area .btn-area .icone-seta {
+    grid-column: 3;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.banner_completo .acesso .icone-seta img,
+.areas .area .btn-area .icone-seta img {
+    display: block;
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+}
+
+.banner_completo .acesso:hover,
+.areas .area .btn-area:hover {
+    background: #056f69;
+    box-shadow: 0 7px 16px rgba(7, 140, 131, .25);
+}
+
+.areas .area .btn-area:hover {
+    transform: translateY(-2px);
+}
+
+.banner_completo .acesso:focus-visible,
+.areas .area .btn-area:focus-visible {
+    outline: 3px solid #48a9a0;
+    outline-offset: 3px;
+}
+
+.banner_completo .acesso {
+    position: absolute;
+    left: 20%;
+    bottom: 15%;
+    z-index: 2;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+.banner_completo .acesso:hover {
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.areas .area .btn-area {
+    margin: 0 auto;
+    align-self: center;
+}
+
+@media (max-width: 600px) {
+    .banner_completo .acesso {
+        width: auto;
+        min-width: 0;
+        height: 36px;
+        min-height: 36px;
+        padding: 0 10px;
+        font-size: 10px;
+        border-radius: 7px;
+        grid-template-columns: 16px minmax(0, 1fr) 16px;
+        column-gap: 5px;
+    }
+
+    .banner_completo .acesso .icone-seta {
+        width: 16px;
+        height: 16px;
+    }
+
+    .banner_completo .acesso .icone-seta img {
+        width: 16px;
+        height: 16px;
+    }
+
+    .areas .area .btn-area {
+        width: 260px;
+        max-width: 100%;
+        font-size: 13px;
+    }
+}
+
+/* SETAS PEQUENAS - AJUSTE DEFINITIVO */
+.banner_completo a.acesso span.icone-seta img,
+.areas .area a.btn-area span.icone-seta img {
+    width: 13px !important;
+    height: 13px !important;
+    max-width: 13px !important;
+    max-height: 13px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+    transform: none !important;
+}
+
+/* Mantém as setas centralizadas */
+.banner_completo a.acesso span.icone-seta,
+.areas .area a.btn-area span.icone-seta {
+    width: 18px !important;
+    height: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}

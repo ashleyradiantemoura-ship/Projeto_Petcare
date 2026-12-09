@@ -1,0 +1,1003 @@
+
+/* ==========================================
+   1. FONTE E CONFIGURAÇÕES GERAIS
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #E3F6F5;
+    font-family: "Inter", sans-serif;
+}
+
+/* ==========================================
+   2. NAVBAR
+   ========================================== */
+
+header {
+    width: 100%;
+    height: 55px;
+    background-color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    box-shadow: 5px 4px 4px 4px rgba(0, 0, 0, 0.4);
+}
+
+.logotipo {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.logotipo img {
+    width: 125px;
+    height: auto;
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li {
+    font-size: 12px;
+}
+
+nav ul li a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: #078C83;
+}
+
+/* ==========================================
+   3. CONTEÚDO PRINCIPAL
+========================================== */
+
+.main-container {
+    width: 100%;
+    flex: 1;
+
+    min-height: calc(100vh - 55px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 24px;
+
+    background-color: #E3F6F5;
+}
+
+
+/* ==========================================
+   4. CARD PRINCIPAL
+   MESMA ESTRUTURA DO CADASTRO
+========================================== */
+
+.cadastro-card,
+.card {
+    width: 900px;
+    max-width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: stretch;
+
+    margin: 0 auto;
+    padding: 0;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.20);
+}
+
+
+/* ==========================================
+   5. IMAGEM LATERAL
+========================================== */
+
+.cadastro-imagem,
+.card-image-section {
+    position: relative;
+
+    width: 440px;
+    flex: 0 0 440px;
+
+    align-self: stretch;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.cadastro-imagem img,
+.card-image-section img,
+.pets-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+
+    transform: scale(1.08);
+    transform-origin: center;
+}
+
+
+/* ==========================================
+   6. CONTEÚDO DA DIREITA
+========================================== */
+
+.cadastro-conteudo,
+.card-form-section {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 24px 18px 28px;
+
+    background-color: #FFFFFF;
+}
+
+
+/* ==========================================
+   7. LOGO
+========================================== */
+
+.cadastro-logo,
+.card-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+}
+
+.cadastro-logo img,
+.logo-card-img {
+    display: block;
+
+    width: 125px;
+    height: auto;
+}
+
+
+/* ==========================================
+   8. TÍTULO E SUBTÍTULO
+========================================== */
+
+.cadastro-cabecalho {
+    width: 100%;
+    max-width: 390px;
+
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+.cadastro-cabecalho h1 {
+    margin: 0;
+
+    color: #0D5850;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    text-align: center;
+}
+
+.cadastro-cabecalho p {
+    margin: 10px 0 0;
+
+    color: #000000;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   9. FORMULÁRIO
+========================================== */
+
+.cadastro-formulario {
+    width: 390px;
+    max-width: 100%;
+
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   10. CAMPOS DO FORMULÁRIO
+========================================== */
+
+.cadastro-campo {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.cadastro-formulario > .cadastro-campo {
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   11. LABELS
+========================================== */
+
+.cadastro-campo label {
+    margin-bottom: 8px;
+
+    color: #000000;
+
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+
+/* ==========================================
+   12. INPUTS
+========================================== */
+
+.cadastro-campo input {
+    display: block;
+
+    width: 100%;
+    height: 38px;
+    min-width: 0;
+
+    padding: 0 12px;
+
+    border: 1px solid #C8DEDD;
+    border-radius: 6px;
+
+    outline: none;
+
+    background-color: #FFFFFF;
+    color: #000000;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cadastro-campo input::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+
+/* ==========================================
+   13. CAMPO DE MENSAGEM
+========================================== */
+
+.cadastro-campo textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #C8DEDD;
+    border-radius: 6px;
+
+    outline: none;
+
+    background-color: #FFFFFF;
+    color: #000000;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    resize: vertical;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cadastro-campo textarea::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+
+/* ==========================================
+   14. FOCO DOS CAMPOS
+========================================== */
+
+.cadastro-campo input:focus,
+.cadastro-campo textarea:focus {
+    border-color: #078C83;
+
+    box-shadow: 0 0 0 3px rgba(7, 140, 131, 0.12);
+}
+
+
+/* ==========================================
+   15. FEEDBACK DO FORMULÁRIO
+========================================== */
+
+.feedback-msg {
+    display: none;
+
+    width: 100%;
+
+    padding: 10px 12px;
+    margin-bottom: 15px;
+
+    border-radius: 8px;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.feedback-msg.error {
+    display: block;
+
+    color: #B42318;
+    background-color: #FFF0EF;
+    border: 1px solid #F3B8B4;
+}
+
+.feedback-msg.success {
+    display: block;
+
+    color: #078C83;
+    background-color: #E3F6F5;
+    border: 1px solid #83DCD7;
+}
+
+
+/* ==========================================
+   16. MENSAGENS PHP
+========================================== */
+
+.mensagem-sucesso,
+.mensagem-erro {
+    width: 100%;
+
+    padding: 12px 14px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.mensagem-sucesso {
+    color: #078C83;
+    background-color: #E3F6F5;
+    border: 1px solid #83DCD7;
+}
+
+.mensagem-erro {
+    color: #B42318;
+    background-color: #FFF0EF;
+    border: 1px solid #F3B8B4;
+}
+
+
+/* ==========================================
+   17. BOTÃO ENVIAR
+========================================== */
+
+.cadastro-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: 20px;
+}
+
+.cadastro-botao {
+    display: block;
+
+    width: 135px;
+    height: 38px;
+
+    padding: 0;
+
+    background-color: #078C83;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.cadastro-botao:hover {
+    background-color: #056F69;
+}
+
+.cadastro-botao:focus-visible {
+    outline: 2px solid #078C83;
+    outline-offset: 3px;
+}
+
+.cadastro-botao:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   18. RODAPÉ
+========================================== */
+
+footer {
+    width: 100%;
+    min-height: 155px;
+
+    padding: 28px 8% 25px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 50px;
+
+    background-color: #AFE4E3;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   19. LOGO DO RODAPÉ
+========================================== */
+
+.footer-logo {
+    width: 250px;
+    margin-left: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo img {
+    display: block;
+
+    width: 150px;
+    height: auto;
+
+    margin-left: 16px;
+    margin-bottom: -10px;
+}
+
+.footer-logo p {
+    width: 100%;
+    margin: 0;
+
+    color: #000000;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   20. LINKS DO RODAPÉ
+========================================== */
+
+.footer-links {
+    width: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3,
+.footer-contato h3 {
+    margin: 4px 0 10px;
+
+    color: #0D5850;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-links a {
+    margin-bottom: 4px;
+
+    color: #000000;
+
+    font-size: 11px;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #078C83;
+}
+
+
+/* ==========================================
+   21. CONTATO DO RODAPÉ
+========================================== */
+
+.footer-contato {
+    position: relative;
+
+    width: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contato > span {
+    position: absolute;
+    top: 25px;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-contato > span img {
+    display: block;
+
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+
+    transform: translateY(3px);
+}
+
+.footer-contato p {
+    margin: 0 0 2px;
+
+    color: #000000;
+
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.footer-contato > span + p {
+    margin-left: 23px;
+}
+
+
+/* ==========================================
+   22. PRÊMIOS DO RODAPÉ
+========================================== */
+
+.premio {
+    width: 210px;
+
+    display: grid;
+
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 10px;
+    align-items: center;
+}
+
+.premio > span:first-child {
+    width: 60px;
+    height: 60px;
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(28px);
+    align-self: center;
+}
+
+.premio > span:first-child img {
+    width: 90%;
+    height: 90%;
+
+    object-fit: contain;
+}
+
+.premio > span:nth-child(2) {
+    width: 115px;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: flex-end;
+
+    transform: translateY(28px);
+}
+
+.premio > span:nth-child(2) img {
+    display: block;
+
+    width: 115px;
+    height: auto;
+
+    margin-bottom: -7px;
+
+    object-fit: contain;
+}
+
+.premio p {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 3px 0 0;
+
+    color: #002B66;
+
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+
+    transform: translateY(28px);
+}
+
+
+/* ==========================================
+   23. RESPONSIVIDADE - NOTEBOOK
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .cadastro-card,
+    .card {
+        width: 900px;
+        max-width: 100%;
+        min-height: 650px;
+    }
+
+    .cadastro-imagem,
+    .card-image-section {
+        width: 48%;
+        flex: 0 0 48%;
+    }
+
+    .cadastro-conteudo,
+    .card-form-section {
+        padding: 24px 18px 28px;
+    }
+
+    .cadastro-formulario {
+        width: 100%;
+        max-width: 390px;
+    }
+
+    footer {
+        padding: 28px 5% 25px;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        width: 220px;
+    }
+
+    .footer-contato {
+        width: 175px;
+    }
+
+    .premio {
+        width: 190px;
+    }
+
+    .premio > span:first-child,
+    .premio > span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:nth-child(2),
+    .premio > span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+
+/* ==========================================
+   24. RESPONSIVIDADE - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .main-container {
+        padding: 30px 20px;
+    }
+
+    .cadastro-card,
+    .card {
+        width: 100%;
+        max-width: 600px;
+        min-height: 0;
+        height: auto;
+
+        flex-direction: column;
+    }
+
+    .cadastro-imagem,
+    .card-image-section {
+        display: none;
+    }
+
+    .cadastro-conteudo,
+    .card-form-section {
+        width: 100%;
+        flex: none;
+
+        padding: 28px 24px;
+    }
+
+    .cadastro-cabecalho,
+    .cadastro-formulario {
+        width: 100%;
+        max-width: 390px;
+    }
+
+    footer {
+        min-height: auto;
+
+        padding: 35px 40px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo {
+        margin-left: 0;
+    }
+
+    .footer-logo p {
+        max-width: 230px;
+    }
+}
+
+
+/* ==========================================
+   25. RESPONSIVIDADE - CELULAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 0 12px;
+    }
+
+    .logotipo img {
+        width: 95px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li,
+    nav ul li a {
+        font-size: 10px;
+    }
+
+    .main-container {
+        padding: 20px 12px;
+    }
+
+    .cadastro-card,
+    .card {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .cadastro-conteudo,
+    .card-form-section {
+        padding: 24px 18px;
+    }
+
+    .cadastro-logo img {
+        width: 115px;
+    }
+
+    .cadastro-cabecalho {
+        margin-top: 18px;
+    }
+
+    .cadastro-cabecalho h1 {
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .cadastro-cabecalho p {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .cadastro-formulario {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .cadastro-campo label {
+        font-size: 11px;
+    }
+
+    .cadastro-campo input {
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .cadastro-campo textarea {
+        min-height: 90px;
+        font-size: 12px;
+    }
+
+    .cadastro-acoes {
+        margin-top: 25px;
+    }
+
+    .cadastro-botao {
+        width: 135px;
+        height: 40px;
+        font-size: 11px;
+    }
+
+    footer {
+        padding: 35px 25px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .footer-links {
+        margin-top: 5px;
+    }
+
+    .footer-contato {
+        min-height: 75px;
+    }
+
+    .premio {
+        width: 210px;
+    }
+}
+/* Mensagem de retorno do formulário de suporte */
+.feedback-msg {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.feedback-msg.feedback-sucesso,
+.feedback-msg.feedback-erro {
+    display: block;
+}
+
+.feedback-msg.feedback-sucesso {
+    color: #056F45;
+    background-color: #E8F7EF;
+    border: 1px solid #B8E5CB;
+}
+
+.feedback-msg.feedback-erro {
+    color: #A12626;
+    background-color: #FDECEC;
+    border: 1px solid #F3C2C2;
+}
+
+.cadastro-botao:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}

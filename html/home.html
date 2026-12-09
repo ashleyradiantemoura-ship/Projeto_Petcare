@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - PetCare</title>
+
+    <link rel="stylesheet" href="../style/home.css">
+
+    <style>
+        /* PADRONIZAÇÃO DOS TRÊS BOTÕES */
+
+        .banner_completo .acesso,
+        .areas .area .btn-area {
+            width: 260px !important;
+            height: 48px !important;
+            min-height: 48px !important;
+            max-width: 100%;
+            padding: 0 16px !important;
+            box-sizing: border-box;
+
+            display: grid !important;
+            grid-template-columns: 24px 1fr 24px;
+            align-items: center;
+            justify-items: center;
+            column-gap: 8px;
+
+            background: #078C83 !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 10px !important;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            text-decoration: none !important;
+            white-space: nowrap;
+
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(7, 140, 131, 0.18);
+
+            transition:
+                background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .banner_completo .acesso .texto-botao,
+        .areas .area .btn-area .texto-botao {
+            grid-column: 2;
+            width: 100%;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        .banner_completo .acesso .icone-seta,
+        .areas .area .btn-area .icone-seta {
+            grid-column: 3;
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px;
+
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent;
+        }
+
+        .banner_completo .acesso .icone-seta img,
+        .areas .area .btn-area .icone-seta img {
+            display: block;
+            width: 23px !important;
+            height: 23px !important;
+            object-fit: contain;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .banner_completo .acesso:hover,
+        .areas .area .btn-area:hover {
+            background: #056F69 !important;
+            box-shadow: 0 7px 16px rgba(7, 140, 131, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .banner_completo .acesso:active,
+        .areas .area .btn-area:active {
+            transform: translateY(0);
+        }
+
+        .banner_completo .acesso:focus-visible,
+        .areas .area .btn-area:focus-visible {
+            outline: 3px solid #48A9A0;
+            outline-offset: 3px;
+        }
+
+        /* Posição original do botão do banner */
+        .banner_completo .acesso {
+            position: absolute;
+            left: 20%;
+            bottom: 15%;
+            z-index: 2;
+            margin: 0;
+            transform: translateX(-50%);
+        }
+
+        .banner_completo .acesso:hover {
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        /* Botões das áreas */
+        .areas .area .btn-area {
+            margin: 0 auto !important;
+            align-self: center;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .areas .area .btn-area {
+                width: 250px !important;
+                font-size: 12px !important;
+            }
+
+            .banner_completo .acesso {
+                width: auto !important;
+                min-width: 0;
+                height: 36px !important;
+                min-height: 36px !important;
+                padding: 0 10px !important;
+                font-size: 10px !important;
+                border-radius: 7px !important;
+
+                grid-template-columns: 16px 1fr 16px;
+                column-gap: 5px;
+            }
+
+            .banner_completo .acesso .icone-seta {
+                width: 16px !important;
+                height: 16px !important;
+                min-width: 16px;
+            }
+
+            .banner_completo .acesso .icone-seta img {
+                width: 16px !important;
+                height: 16px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+
+        <div class="logotipo">
+            <img src="../imagens/logo.navbar.png" alt="Logo PetCare">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="../html/home.html">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="../html/sobrenos.html">Sobre nós</a></li>
+                <li><a href="../html/suporte.html">Suporte</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner">
+
+        <div class="banner_completo">
+
+            <img src="../imagens/banner.inicial.png" alt="Banner PetCare">
+
+            <a href="#areas" class="acesso">
+                <span class="texto-botao">
+                    Acessar sistema
+                </span>
+
+                <span class="icone-seta">
+                    <img src="../imagens/seta_icon.png" alt="">
+                </span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="servicos" id="servicos">
+
+        <div class="titulo-secao">
+            <h2>Nossos Serviços</h2>
+            <p>Tudo o que seu pet precisa em um só lugar.</p>
+        </div>
+
+        <div class="servicos-grid">
+
+            <!-- CONSULTAS -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/consultas (2).png" alt="Consultas">
+                </div>
+
+                <h3>Consultas</h3>
+
+                <p>
+                    Atendimento veterinário com <br>
+                    profissionais especializados.
+                </p>
+            </div>
+
+            <!-- VACINAÇÃO -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/vacinas.png" alt="Vacinação">
+                </div>
+
+                <h3>Vacinação</h3>
+
+                <p>
+                    Proteção e mais qualidade <br>
+                    de vida para o seu pet.
+                </p>
+            </div>
+
+            <!-- AGENDAMENTOS -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/agenda.png" alt="Agendamentos">
+                </div>
+
+                <h3>Agendamentos</h3>
+
+                <p>
+                    Marque consultas de <br>
+                    forma prática e rápida.
+                </p>
+            </div>
+
+            <!-- EXAMES -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/exames.png" alt="Exames">
+                </div>
+
+                <h3>Exames</h3>
+
+                <p>
+                    Diagnósticos precisos <br>
+                    para o melhor tratamento.
+                </p>
+            </div>
+
+            <!-- PRONTUÁRIOS -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/prontuario.png" alt="Prontuários">
+                </div>
+
+                <h3>Prontuários</h3>
+
+                <p>
+                    Histórico completo da <br>
+                    saúde do seu animal.
+                </p>
+            </div>
+
+            <!-- EMERGÊNCIA -->
+            <div class="servico-card">
+                <div class="servico-imagem">
+                    <img src="../imagens/pets.png" alt="Emergência">
+                </div>
+
+                <h3>Emergência</h3>
+
+                <p>
+                    Atendimento rápido <br>
+                    quando seu pet mais precisa.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ÁREA CLIENTE E FUNCIONÁRIO -->
+    <section class="areas" id="areas">
+
+        <!-- ÁREA DO CLIENTE -->
+        <div class="area cliente">
+
+            <div class="area-imagem">
+                <img src="../imagens/area_cliente.png" alt="Área do Cliente">
+            </div>
+
+            <div class="area-texto">
+
+                <span>Área do cliente</span>
+
+                <h2>
+                    Acompanhe a saúde <br>
+                    do seu pet
+                </h2>
+
+                <p>
+                    Acesse seus agendamentos, histórico,
+                    prontuários e muito mais.
+                </p>
+
+                <a href="../html/login_cliente.php" class="btn-area">
+
+                    <span class="texto-botao">
+                        Entrar como cliente
+                    </span>
+
+                    <span class="icone-seta">
+                        <img src="../imagens/seta_icon.png" alt="">
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="divisoria"></div>
+
+        <!-- ÁREA DO FUNCIONÁRIO -->
+        <div class="area funcionario">
+
+            <div class="area-texto">
+
+                <span>Área do funcionário</span>
+
+                <h2>
+                    Tenha tudo na palma <br>
+                    da sua mão
+                </h2>
+
+                <p>
+                    Gerencie agendamentos, prontuários
+                    e informações dos pacientes.
+                </p>
+
+                <a href="../html/login_funcionario.php" class="btn-area">
+
+                    <span class="texto-botao">
+                        Entrar como funcionário
+                    </span>
+
+                    <span class="icone-seta">
+                        <img src="../imagens/seta_icon.png" alt="">
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="area-imagem">
+                <img src="../imagens/area_veterinaria.png" alt="Veterinária">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOSSOS VALORES -->
+    <section class="valores">
+
+        <div class="titulo-secao">
+            <h2>Nossos Valores</h2>
+        </div>
+
+        <div class="valores-grid">
+
+            <!-- CUIDADO -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_cuidado.png" alt="Cuidado">
+                </div>
+
+                <div>
+                    <h3>Cuidado</h3>
+                    <p>Bem-estar e saúde em primeiro lugar.</p>
+                </div>
+
+            </div>
+
+            <!-- COLABORAÇÃO -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_colaboracao.png" alt="Colaboração">
+                </div>
+
+                <div>
+                    <h3>Colaboração</h3>
+                    <p>União entre atendentes e veterinários.</p>
+                </div>
+
+            </div>
+
+            <!-- ORGANIZAÇÃO -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_organizacao.png" alt="Organização">
+                </div>
+
+                <div>
+                    <h3>Organização</h3>
+                    <p>Informações e agendamentos práticos.</p>
+                </div>
+
+            </div>
+
+            <!-- AGILIDADE -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_agilidade.png" alt="Agilidade">
+                </div>
+
+                <div>
+                    <h3>Agilidade</h3>
+                    <p>Acesso rápido às informações.</p>
+                </div>
+
+            </div>
+
+            <!-- RESPONSABILIDADE -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_responsabilidade.png" alt="Responsabilidade">
+                </div>
+
+                <div>
+                    <h3>Responsabilidade</h3>
+                    <p>Dados organizados e protegidos.</p>
+                </div>
+
+            </div>
+
+            <!-- COMPROMISSO -->
+            <div class="valor-card">
+
+                <div class="icone">
+                    <img src="../imagens/icon_compromisso.png" alt="Compromisso">
+                </div>
+
+                <div>
+                    <h3>Compromisso</h3>
+                    <p>
+                        Atendimento eficiente <br>
+                        e acolhedor.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER PADRONIZADO -->
+    <footer>
+
+        <div class="footer-logo">
+
+            <img src="../imagens/logo_footer.png" alt="Logo PetCare">
+
+            <p>
+                Desde 2007 ajudando milhares de
+                cachorros e gatos por todo o Brasil.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Páginas</h3>
+
+            <a href="../html/home.html">Início</a>
+            <a href="../html/home.html#servicos">Serviços</a>
+            <a href="../html/sobrenos.html">Sobre nós</a>
+            <a href="../html/suporte.html">Suporte</a>
+
+        </div>
+
+        <div class="footer-contato">
+
+            <h3>Contato</h3>
+
+            <span>
+                <img src="../imagens/icon_whatsapp.png" alt="WhatsApp">
+            </span>
+
+            <p>
+                <a href="https://wa.me/5512991821912" target="_blank" rel="noopener noreferrer"
+                    style="color: inherit; text-decoration: none;">
+                    (12) 99182-1912
+                </a>
+            </p>
+            <p>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=petcareclinica18@gmail.com&su=Contato%20-%20PetCare"
+                    target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+                    petcareclinica18@gmail.com
+                </a>
+            </p>
+
+            <p>Caçapava - SP</p>
+
+        </div>
+
+        <div class="premio">
+
+            <span>
+                <img src="../imagens/selo.png" alt="Selo">
+            </span>
+
+            <span>
+                <img src="../imagens/melhor.png" alt="Melhores Planos Pet">
+            </span>
+
+            <p>
+                Planos de saúde Pet <br>
+                2025, 2023 e 2022
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

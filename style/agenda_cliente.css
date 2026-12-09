@@ -1,0 +1,1435 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #E3F6F5;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    height: 68px;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 70px;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+
+    position: relative;
+    z-index: 100;
+}
+
+.lado-esquerdo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-btn {
+    border: none;
+    background: transparent;
+
+    font-size: 22px;
+    color: #0D5850;
+
+    cursor: pointer;
+}
+
+.titulo-navbar {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0D5850;
+}
+
+/* =========================================================
+   USUÁRIO — NAVBAR
+========================================================= */
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.botao-notificacao {
+    border: none;
+    background: transparent;
+    padding: 0;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botao-notificacao img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.dados-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    position: relative;
+}
+
+.icone-perfil {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+    margin-right: 6px;
+}
+
+.informacoes-usuario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-width: 0;
+}
+/* =========================================================
+   NOME DO USUÁRIO — SEM APARÊNCIA DE BOTÃO
+========================================================= */
+
+.informacoes-usuario .nome-usuario,
+.informacoes-usuario #nomeUsuario {
+    display: inline;
+    width: auto;
+    height: auto;
+
+    padding: 0;
+    margin: 0;
+
+    background: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    color: #000000;
+
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.informacoes-usuario .nome-usuario:hover,
+.informacoes-usuario #nomeUsuario:hover {
+    background: none;
+    color: #0D5850;
+    border: none;
+    box-shadow: none;
+}
+
+.informacoes-usuario .nome-usuario:active,
+.informacoes-usuario #nomeUsuario:active {
+    background: none;
+    color: #000000;
+    border: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.informacoes-usuario .nome-usuario:focus,
+.informacoes-usuario #nomeUsuario:focus {
+    outline: none;
+    background: none;
+    box-shadow: none;
+}
+
+.informacoes-usuario .nome-usuario:focus-visible,
+.informacoes-usuario #nomeUsuario:focus-visible {
+    outline: 2px solid #0D5850;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   CARGO DO USUÁRIO
+========================================================= */
+
+.informacoes-usuario .cargo-usuario,
+.informacoes-usuario #cargoUsuario {
+    display: block;
+    margin-top: 2px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: normal;
+    color: #555555;
+}
+
+.informacoes-usuario .cargo-usuario[hidden],
+.informacoes-usuario #cargoUsuario[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   FUNDO ESCURO DO MENU LATERAL
+========================================================= */
+
+#fundoMenu,
+.fundo-menu {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+
+    z-index: 998;
+}
+
+#fundoMenu.aberto,
+.fundo-menu.aberto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* =========================================================
+   MENU LATERAL
+========================================================= */
+
+#menuLateral,
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 280px;
+    max-width: 85vw;
+    height: 100vh;
+
+    background-color: #FFFFFF;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.16);
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    z-index: 999;
+}
+
+#menuLateral.aberto,
+.menu-lateral.aberto {
+    transform: translateX(0);
+}
+
+/* CABEÇALHO DO MENU */
+
+.menu-cabecalho {
+    width: 100%;
+    height: 82px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #FFFFFF;
+}
+
+/* LOGO DO MENU */
+
+.link-logo-menu {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.logo-menu {
+    display: block;
+
+    width: 165px;
+    height: 73px;
+
+    object-fit: contain;
+}
+
+/* BOTÃO FECHAR */
+
+#fecharMenu,
+.fechar-menu {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+#fecharMenu:hover,
+.fechar-menu:hover {
+    background-color: #E3F6F5;
+}
+
+#fecharMenu img,
+.fechar-menu img {
+    width: 12px;
+    height: 12px;
+
+    object-fit: contain;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 68px;
+        padding: 0 20px;
+    }
+
+    .usuario {
+        gap: 12px;
+    }
+
+    .titulo-navbar {
+        font-size: 17px;
+    }
+
+    #nomeUsuario,
+    .nome-usuario {
+        max-width: 180px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 12px;
+    }
+
+    .lado-esquerdo {
+        gap: 8px;
+    }
+
+    .usuario {
+        gap: 8px;
+    }
+
+    .titulo-navbar {
+        font-size: 15px;
+    }
+
+    .icone-perfil {
+        width: 20px;
+        height: 20px;
+        margin-right: 2px;
+    }
+
+    #nomeUsuario,
+    .nome-usuario {
+        max-width: 145px;
+        font-size: 11px;
+    }
+
+    #cargoUsuario,
+    .cargo-usuario {
+        font-size: 10px;
+    }
+
+    .botao-notificacao img {
+        width: 18px;
+        height: 18px;
+    }
+
+    #menuLateral,
+    .menu-lateral {
+        width: 270px;
+    }
+}
+
+/* =========================================================
+   MENU LATERAL
+========================================================= */
+
+.fundo-menu {
+    position: fixed;
+    z-index: 998;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.fundo-menu.aberto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.menu-lateral {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #FFF;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, .16);
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+}
+
+.menu-lateral.aberto {
+    transform: translateX(0);
+}
+
+.menu-cabecalho {
+    height: 82px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.link-logo-menu {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-menu {
+    display: block;
+    width: 165px;
+    height: 73px;
+    object-fit: contain;
+}
+
+.fechar-menu {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.fechar-menu:hover {
+    background: #E3F6F5;
+}
+
+.fechar-menu img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.menu-navegacao {
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-menu {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 7px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+
+.item-menu:hover,
+.item-menu.ativo {
+    background: #E3F6F5;
+    color: #078C83;
+}
+
+.item-menu.ativo {
+    font-weight: 700;
+}
+
+.item-menu.ativo::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 4px;
+    height: 32px;
+    border-radius: 0 4px 4px 0;
+    background: #078C83;
+}
+
+.icone-menu {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icone-menu img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+
+.texto-menu {
+    white-space: nowrap;
+}
+
+.item-sair {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #D9D9D9;
+    border-radius: 0;
+    color: #D93030;
+}
+
+.item-sair:hover {
+    background: #FFF1F1;
+    color: #C62828;
+}
+
+/* CONTEÚDO */
+.conteudo {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 400px;
+    margin: 28px auto 50px;
+    flex: 1 0 auto;
+}
+
+.cabecalho-agenda {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cabecalho-agenda h1 {
+    color: #0D5850;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.cabecalho-agenda p {
+    margin-top: 5px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SELETOR DE DATA */
+.seletor-data {
+    position: relative;
+    z-index: 5;
+    width: 285px;
+    flex-shrink: 0;
+    overflow: visible;
+    border: 1px solid #83CBC8;
+    border-radius: 7px;
+    background: #FFF;
+}
+
+.seletor-data:hover {
+    border-color: #078C83;
+}
+
+.botao-data {
+    position: relative;
+    width: 100%;
+    height: 42px;
+    padding: 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    background: #FFF;
+    cursor: pointer;
+}
+
+.icone-calendario,
+.icone-drop {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+}
+
+.icone-calendario {
+    left: 12px;
+}
+
+.icone-drop {
+    right: 12px;
+}
+
+.icone-calendario img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.icone-drop img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    transition: transform .25s ease;
+}
+
+.botao-data.aberto .icone-drop img {
+    transform: rotate(180deg);
+}
+
+#textoData {
+    color: #000;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* CALENDÁRIO */
+.calendario {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    max-height: 0;
+    padding: 0 15px;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 7px;
+    background: #FFF;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+    transform: translateY(-8px);
+    transition: max-height .3s, padding .3s, opacity .2s, transform .3s;
+}
+
+.calendario.aberto {
+    max-height: 400px;
+    padding: 15px;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.calendario-topo {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.seta-calendario {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #0D5850;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.seta-calendario:hover {
+    background: #E3F6F5;
+}
+
+.mes-ano {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mes-ano strong {
+    color: #0D5850;
+    font-size: 15px;
+}
+
+.mes-ano span {
+    margin-top: 2px;
+    color: #555;
+    font-size: 12px;
+}
+
+.dias-semana,
+.dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.dias-semana {
+    margin-bottom: 7px;
+}
+
+.dias-semana span {
+    color: #555;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.dias {
+    gap: 4px;
+}
+
+.dia {
+    width: 31px;
+    height: 31px;
+    margin: auto;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.dia:hover:not(:disabled) {
+    background: #E3F6F5;
+}
+
+.dia.outro-mes {
+    color: #BDBDBD;
+    cursor: default;
+}
+
+.dia.selecionado {
+    background: #078C83;
+    color: #FFF;
+    font-weight: 700;
+}
+
+.dia.hoje {
+    border: 1px solid #078C83;
+}
+
+.dia:disabled,
+.dia.desabilitado {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* MENSAGEM */
+.mensagem-agenda:empty {
+    display: none;
+}
+
+.mensagem-agenda {
+    margin: 12px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mensagem-agenda.sucesso {
+    color: #17634F;
+    background: #E4F5EE;
+}
+
+.mensagem-agenda.erro {
+    color: #A52A2A;
+    background: #FDEAEA;
+}
+
+/* TABELA DA AGENDA */
+.agenda-container {
+    margin-top: 25px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #FFF;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+}
+
+.tabela-agenda {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabela-agenda th,
+.tabela-agenda td {
+    border: 1px solid #AFE4E3;
+}
+
+.tabela-agenda th {
+    height: 60px;
+    padding: 5px;
+    background: #AFE4E3;
+    color: #0D5850;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.tabela-agenda th:first-child,
+.tabela-agenda td:first-child {
+    width: 100px;
+}
+
+.tabela-agenda td {
+    height: 70px;
+    padding: 0;
+    background: #FFF;
+    text-align: center;
+}
+
+.tabela-agenda td:first-child {
+    color: #0D5850;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* HORÁRIO DISPONÍVEL: BOTÃO + */
+.botao-disponivel {
+    width: 100%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: #078C83;
+    font-size: 27px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.botao-disponivel:hover {
+    background: #E3F6F5;
+}
+
+.botao-disponivel:focus-visible {
+    outline: 2px solid #078C83;
+    outline-offset: -3px;
+}
+
+/* HORÁRIO OCUPADO */
+.botao-ocupado {
+    width: calc(100% - 24px);
+    height: 44px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: #F1F1F1;
+    color: #999;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: not-allowed;
+}
+
+/* MODAL */
+.fundo-modal {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    padding: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .55);
+}
+
+.fundo-modal.aberto {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    padding: 25px 28px 27px;
+    overflow-y: auto;
+    border-top: 5px solid #078C83;
+    border-radius: 10px;
+    background: #FFF;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    color: #0D5850;
+    font-size: 17px;
+}
+
+.botao-fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: 0;
+    background: transparent;
+    color: #555;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.botao-fechar:hover {
+    color: #078C83;
+}
+
+/* RESUMO DO AGENDAMENTO */
+.resumo-agendamento {
+    margin-bottom: 20px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 7px;
+    background: #E3F6F5;
+}
+
+.resumo-agendamento div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+}
+
+.resumo-agendamento span {
+    color: #555;
+}
+
+.resumo-agendamento strong {
+    color: #0D5850;
+    text-align: right;
+}
+
+/* CAMPOS DO MODAL */
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    color: #0D5850;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    border: 1px solid #AFE4E3;
+    border-radius: 7px;
+    outline: none;
+    background: #FFF;
+    color: #000;
+    font-size: 13px;
+}
+
+.campo input,
+.campo select {
+    height: 43px;
+    padding: 0 12px;
+}
+
+.campo textarea {
+    height: 75px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #078C83;
+    box-shadow: 0 0 0 2px rgba(7, 140, 131, .1);
+}
+
+.botao-confirmar {
+    display: block;
+    margin: 20px auto 0;
+    padding: 11px 28px;
+    border: 0;
+    border-radius: 8px;
+    background: #078C83;
+    color: #FFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-confirmar:hover {
+    background: #056F69;
+}
+
+.botao-confirmar:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* =========================================================
+   FOOTER - PADRONIZADO (MODELO HOME)
+========================================================= */
+
+footer {
+    width: 100%;
+    min-height: 155px;
+    margin-top: auto;
+    box-sizing: border-box;
+
+    background: #AFE4E3;
+
+    padding: 28px 8% 25px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.footer-logo {
+    width: 250px;
+    margin-left: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo img {
+    width: 150px;
+    height: auto;
+
+    margin-left: 16px;
+    margin-bottom: -10px;
+
+    display: block;
+
+    text-align: center;
+    transform: none;
+}
+
+.footer-logo p {
+    width: 100%;
+    margin: 0;
+
+    transform: none;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    text-align: center;
+    color: #000000;
+}
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.footer-links {
+    width: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3 {
+    margin: 4px 0 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+.footer-links a {
+    margin: 0 0 4px;
+
+    font-size: 11px;
+    color: #000000;
+
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #078C83;
+}
+
+/* =========================================================
+   CONTATO
+========================================================= */
+
+.footer-contato {
+    width: 190px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contato h3 {
+    margin: 4px 0 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+/* ÍCONE DO WHATSAPP */
+
+.footer-contato > span {
+    position: absolute;
+
+    top: 25px;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-contato > span img {
+    width: 45px;
+    height: 45px;
+
+    transform: translateY(3px);
+
+    display: block;
+    object-fit: contain;
+}
+
+/* INFORMAÇÕES DO CONTATO */
+
+.footer-contato p {
+    margin: 0 0 2px;
+
+    font-size: 11px;
+    line-height: 1.3;
+
+    color: #000000;
+}
+
+.footer-contato > span + p {
+    margin-left: 23px;
+}
+
+/* =========================================================
+   PRÊMIO
+========================================================= */
+
+.premio {
+    width: 210px;
+
+    display: grid;
+
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 10px;
+
+    align-items: center;
+}
+
+/* SELO */
+
+.premio > span:first-child {
+    width: 60px;
+    height: 60px;
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(28px);
+    align-self: center;
+}
+
+.premio > span:first-child img {
+    width: 90%;
+    height: 90%;
+
+    object-fit: contain;
+}
+
+/* IMAGEM DO PRÊMIO */
+
+.premio > span:nth-child(2) {
+    width: 115px;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: flex-end;
+
+    transform: translateY(28px);
+}
+
+.premio > span:nth-child(2) img {
+    width: 115px;
+    height: auto;
+
+    margin-bottom: -7px;
+
+    display: block;
+    object-fit: contain;
+}
+
+/* TEXTO DOS ANOS */
+
+.premio p {
+    margin: 3px 0 0;
+
+    grid-column: 2;
+    grid-row: 2;
+
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 600;
+
+    color: #002B66;
+
+    transform: translateY(28px);
+}
+
+/* =========================================================
+   RESPONSIVIDADE — NOTEBOOK
+========================================================= */
+
+@media (max-width: 1000px) {
+    footer {
+        padding: 28px 5% 25px;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        width: 220px;
+    }
+
+    .footer-logo p {
+        width: 210px;
+    }
+
+    .footer-contato {
+        width: 175px;
+    }
+
+    .premio {
+        width: 190px;
+    }
+
+    .premio > span:first-child {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .premio > span:nth-child(2) {
+        width: 105px;
+    }
+
+    .premio > span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE — TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+    footer {
+        min-height: auto;
+
+        padding: 35px 40px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 230px;
+    }
+
+    .premio {
+        justify-self: start;
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE — CELULAR
+========================================================= */
+
+@media (max-width: 520px) {
+    footer {
+        padding: 35px 25px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+    .footer-logo p {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .footer-links {
+        margin-top: 5px;
+    }
+
+    .footer-contato {
+        min-height: 75px;
+    }
+
+    .premio {
+        width: 210px;
+    }
+}
+
+/* Mensagens exibidas dentro da tabela da agenda */
+.mensagem-agenda {
+    padding: 24px 12px;
+    text-align: center;
+    color: #647775;
+    font-size: 14px;
+}
+
+/* Dias anteriores à data atual */
+.dia-passado {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Botão de confirmação enquanto o PHP processa */
+.botao-confirmar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* FONTE INTER EM TODO O MODAL */
+.modal,
+.modal *,
+.modal input,
+.modal select,
+.modal textarea,
+.modal button,
+.modal option {
+    font-family: "Inter", sans-serif;
+}

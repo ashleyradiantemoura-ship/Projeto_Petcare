@@ -1,0 +1,106 @@
+
+/* ==========================================
+   LOGIN FUNCIONÁRIO - PETCARE
+   ========================================== */
+
+/* CENTRALIZAR CONTEÚDO NO CARD */
+
+.login-conteudo {
+    justify-content: center;
+}
+
+/* FORMULÁRIO */
+
+.login-formulario {
+    margin-top: 25px;
+}
+
+/* ESPAÇAMENTO ENTRE OS CAMPOS */
+
+.login-formulario > .cadastro-campo {
+    margin-bottom: 15px;
+}
+
+/* ESQUECI MINHA SENHA */
+
+.login-esqueci {
+    width: 100%;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.login-esqueci a {
+    font-size: 10px;
+    font-weight: 600;
+    color: #0D5850;
+    text-decoration: none;
+}
+
+.login-esqueci a:hover {
+    text-decoration: underline;
+}
+
+/* BOTÃO ENTRAR */
+
+.login-formulario .login-acoes {
+    margin-top: 20px;
+}
+
+/* TEXTO NÃO POSSUI CONTA */
+
+.login-formulario .cadastro-login {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .login-formulario {
+        margin-top: 22px;
+    }
+
+    .login-esqueci a {
+        font-size: 11px;
+    }
+
+    .login-formulario .login-acoes {
+        margin-top: 25px;
+    }
+
+}
+.mensagem-sucesso {
+    background-color: #E3F6F5;
+    color: #078C83;
+    border: 1px solid #83DCD7;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.mensagem-sucesso,
+.mensagem-erro {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.mensagem-sucesso {
+    background-color: #E3F6F5;
+    color: #078C83;
+    border: 1px solid #83DCD7;
+}
+
+.mensagem-erro {
+    background-color: #FFF0EF;
+    color: #B42318;
+    border: 1px solid #F3B8B4;
+}

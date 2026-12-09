@@ -1,0 +1,627 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #e8f8f6;
+    color: #162b30;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+.topo {
+    height: 78px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px max(24px, 5vw);
+    box-shadow: 0 2px 12px #00000012;
+    color: #177b7b;
+    font-weight: 700
+}
+
+.marca img {
+    max-width: 155px;
+    max-height: 55px;
+    object-fit: contain
+}
+
+.conteudo {
+    max-width: 1250px;
+    margin: 42px auto;
+    padding: 0 22px
+}
+
+.cabecalho {
+    margin-bottom: 28px
+}
+
+.cabecalho h1 {
+    font-size: 32px;
+    margin: 6px 0;
+    color: #167c7b
+}
+
+.cabecalho p {
+    color: #51656a
+}
+
+.subtitulo {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.grade-pets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px
+}
+
+.card-pet {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #00000013;
+    display: flex;
+    gap: 20px;
+    align-items: center
+}
+
+.foto-pet-quadrado {
+    width: 125px;
+    height: 145px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #69d2d0;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #fff
+}
+
+.foto-pet {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: auto
+}
+
+.dados-pet {
+    min-width: 0;
+    flex: 1
+}
+
+.dados-pet h2 {
+    margin: 0 0 12px;
+    font-size: 23px
+}
+
+.dados-pet p {
+    font-size: 14px;
+    margin: 7px 0
+}
+
+.btn-prontuario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #168985;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 15px;
+    border-radius: 8px;
+    margin-top: 12px
+}
+
+.btn-prontuario:hover {
+    background: #096b69
+}
+
+.vazio,
+.aviso {
+    background: #fff;
+    border-radius: 14px;
+    padding: 38px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000013
+}
+
+.vazio img {
+    height: 75px;
+    width: 75px;
+    object-fit: contain
+}
+
+.vazio h2 {
+    color: #167c7b
+}
+
+@media(max-width:560px) {
+    .card-pet {
+        flex-direction: column;
+        text-align: center
+    }
+
+    .foto-pet-quadrado {
+        width: 160px;
+        height: 170px
+    }
+
+    .dados-pet {
+        width: 100%
+    }
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer {
+    width: 100%;
+    min-height: 155px;
+
+    box-sizing: border-box;
+
+    background: #AFE4E3;
+
+    padding: 28px 8% 25px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+
+/* ==========================================================
+   LOGO DO FOOTER
+   ========================================================== */
+
+.footer-logo {
+    width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
+.footer-logo img {
+    width: 188px;
+    height: auto;
+
+    transform: translateY(-8px);
+
+    display: block;
+
+    margin-bottom: 12px;
+}
+
+
+.footer-logo p {
+    width: 250px;
+
+    margin: 0;
+    margin-left: 30px;
+
+    transform: translateY(-40px);
+
+    font-size: 14px;
+    line-height: 1.45;
+
+    color: #000000;
+}
+
+
+/* ==========================================================
+   LINKS DO FOOTER
+   ========================================================== */
+
+.footer-links {
+    width: 120px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+.footer-links h3 {
+    margin: 4px 0 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+
+.footer-links a {
+    margin: 0 0 4px;
+
+    font-size: 11px;
+
+    color: #000000;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+.footer-links a:hover {
+    color: #078C83;
+}
+
+
+/* ==========================================================
+   CONTATO DO FOOTER
+   ========================================================== */
+
+.footer-contato {
+    width: 190px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+.footer-contato h3 {
+    margin: 4px 0 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0D5850;
+}
+
+
+/* WHATSAPP */
+
+.footer-contato > span {
+    position: absolute;
+
+    top: 25px;
+    left: 0;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.footer-contato > span img {
+    width: 16px;
+    height: 16px;
+
+    transform: translateY(3px);
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+.footer-contato p {
+    margin: 0 0 2px;
+
+    font-size: 11px;
+    line-height: 1.3;
+
+    color: #000000;
+}
+
+
+.footer-contato > span + p {
+    margin-left: 23px;
+}
+
+
+/* ==========================================================
+   PRÊMIO
+   ========================================================== */
+
+.premio {
+    width: 210px;
+
+    display: grid;
+
+    grid-template-columns: 50px 1fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 10px;
+
+    align-items: center;
+}
+
+
+.premio > span:first-child {
+    width: 50px;
+    height: 50px;
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(28px);
+
+    align-self: center;
+}
+
+
+.premio > span:first-child img {
+    width: 50px;
+    height: 50px;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+.premio > span:nth-child(2) {
+    width: 115px;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: flex-end;
+
+    transform: translateY(28px);
+}
+
+
+.premio > span:nth-child(2) img {
+    width: 115px;
+    height: auto;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+.premio p {
+    margin: 3px 0 0;
+
+    grid-column: 2;
+    grid-row: 2;
+
+    font-size: 11px;
+    line-height: 1.25;
+
+    font-weight: 600;
+
+    color: #0D5850;
+
+    transform: translateY(28px);
+}
+
+
+
+/* ==========================================================
+   ==========================================================
+                    RESPONSIVIDADE
+   ==========================================================
+   ========================================================== */
+
+
+/* ==========================================================
+   NOTEBOOK — 1000PX
+   ========================================================== */
+
+@media (max-width: 1000px) {
+
+    footer {
+        padding: 28px 5% 25px;
+
+        gap: 30px;
+    }
+
+
+    .footer-logo {
+        width: 220px;
+    }
+
+
+    .footer-logo p {
+        width: 210px;
+    }
+
+
+    .footer-contato {
+        width: 175px;
+    }
+
+
+    .premio {
+        width: 190px;
+    }
+
+
+    .premio > span:first-child {
+        width: 46px;
+        height: 46px;
+    }
+
+
+    .premio > span:first-child img {
+        width: 46px;
+        height: 46px;
+    }
+
+
+    .premio > span:nth-child(2) {
+        width: 105px;
+    }
+
+
+    .premio > span:nth-child(2) img {
+        width: 105px;
+    }
+}
+
+
+/* ==========================================================
+   TABLET — 800PX
+   ========================================================== */
+
+@media (max-width: 800px) {
+
+    footer {
+        min-height: auto;
+
+        padding: 35px 40px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        row-gap: 35px;
+        column-gap: 40px;
+    }
+
+
+    .footer-logo,
+    .footer-links,
+    .footer-contato,
+    .premio {
+        width: 100%;
+    }
+
+
+    .footer-logo p {
+        width: 230px;
+    }
+
+
+    .premio {
+        justify-self: start;
+    }
+}
+/* BANNER FIXO NA PARTE INFERIOR DA TELA */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 155px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+/* Reserva espaço para o banner não cobrir os cards */
+.meus-pets-conteudo {
+    padding-bottom: 180px !important;
+}
+/* FOOTER FIXO NA PARTE INFERIOR DA TELA */
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 99999 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Evita que o footer cubra o conteúdo */
+.meus-pets-conteudo {
+    padding-bottom: 190px !important;
+}
+
+/* =========================================================
+   TUTOR SECUNDÁRIO — CARDS E MODAL EDITAR PET
+   ========================================================= */
+
+#modalEditarPet .linha-tutor-secundario-modal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+#modalEditarPet .linha-tutor-secundario-modal input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 38px;
+}
+
+#modalEditarPet .btn-remover-tutor-sec {
+    height: 38px;
+    padding: 0 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: #FFF1F1;
+    color: #D93030;
+    border: 1px solid #F3BABA;
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#modalEditarPet .btn-remover-tutor-sec:hover {
+    background-color: #FFE2E2;
+    border-color: #E08E8E;
+    color: #B71C1C;
+}
+
+#modalEditarPet .btn-remover-tutor-sec[hidden] {
+    display: none !important;
+}
+
+#modalEditarPet #status_tutor_secundario {
+    display: block;
+    margin-top: 2px;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #647875;
+}
+
+.detalhes-pet .tutor-pet {
+    flex-wrap: wrap;
+    white-space: normal;
+}
+
+@media (max-width: 480px) {
+    #modalEditarPet .linha-tutor-secundario-modal {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #modalEditarPet .btn-remover-tutor-sec {
+        width: 100%;
+    }
+}
